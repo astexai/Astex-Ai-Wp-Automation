@@ -114,8 +114,11 @@ function rescheduleText(consultation, lead) {
   return `🔄 Your free consultation has been rescheduled. Here are your updated meeting details:\n\n${scheduleLines(consultation)}\n\nWe look forward to speaking with you!`;
 }
 
-function completionText() {
-  return `🎉 Your free consultation meeting has been successfully completed!\n\nThank you for connecting with Astex AI and discussing your business requirements with us.\n\nWe hope this consultation helps you take your business forward and achieve better results.\n\nThank you for choosing Astex AI! 🚀\n\n\n🎉 आपकी निःशुल्क परामर्श मीटिंग सफलतापूर्वक पूरी हो गई है!\n\nAstex AI के साथ जुड़ने और अपने व्यवसाय से जुड़ी आवश्यकताओं पर चर्चा करने के लिए धन्यवाद।\n\nहमें उम्मीद है कि यह परामर्श आपके व्यवसाय को आगे बढ़ाने और बेहतर परिणाम प्राप्त करने में मददगार साबित होगा।\n\nAstex AI पर भरोसा करने के लिए धन्यवाद! 🚀`;
+function completionText(language) {
+  if (language === 'hi') {
+    return '🎉 आपकी निःशुल्क परामर्श मीटिंग सफलतापूर्वक पूरी हो गई है!\n\nAstex AI के साथ जुड़ने और अपने व्यवसाय से जुड़ी आवश्यकताओं पर चर्चा करने के लिए धन्यवाद।\n\nहमें उम्मीद है कि यह परामर्श आपके व्यवसाय को आगे बढ़ाने और बेहतर परिणाम प्राप्त करने में मददगार साबित होगा।\n\nAstex AI पर भरोसा करने के लिए धन्यवाद! 🚀';
+  }
+  return '🎉 Your free consultation meeting has been successfully completed!\n\nThank you for connecting with Astex AI and discussing your business requirements with us.\n\nWe hope this consultation helps you take your business forward and achieve better results.\n\nThank you for choosing Astex AI! 🚀';
 }
 
 function cancellationText() {
@@ -134,7 +137,7 @@ export async function notifyConsultationChange(lead, previous, next) {
   if (next.status === 'Cancelled' && previous.status !== 'Cancelled') {
     text = cancellationText();
   } else if (becameCompleted) {
-    text = completionText();
+    text = completionText(lead.language);
   } else if (becameScheduled) {
     text = confirmationText(next, lead);
   } else if (isActiveSchedule && (dateChanged || timeChanged)) {
