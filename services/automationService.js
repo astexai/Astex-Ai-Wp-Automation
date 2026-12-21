@@ -255,20 +255,6 @@ async function handleListChoice(ctx, step) {
   const content = contentFor(lead);
   const index = pickIndex(message, config.prefix, content[config.optionsKey].length);
   if (index < 0) return sendListStep(lead, step);
-  if (lead.language === 'hi') {
-    const selected = [...(lead[config.field] || [])];
-    const value = content[config.valuesKey][index];
-    if (!selected.includes(value)) selected.push(value);
-    lead[config.field] = selected;
-    const selectedLabels = selected
-      .map((item) => content[config.valuesKey].indexOf(item))
-      .filter((itemIndex) => itemIndex >= 0)
-      .map((itemIndex) => content[config.optionsKey][itemIndex]);
-    return out.sendButtons(lead, `चुने गए विकल्प: ${selectedLabels.join(', ')}\n\nऔर विकल्प चुनें या आगे बढ़ें।`, [
-      { id: 'select_more', title: content.MORE_OPTIONS_BUTTON },
-      { id: 'select_done', title: content.FINISH_OPTIONS_BUTTON },
-    ]);
-  }
   lead[config.field] = [content[config.valuesKey][index]];
   return enterStep(lead, conversation, config.next);
 }
@@ -442,13 +428,6 @@ export async function processIncomingMessage({ lead, conversation, message, isNe
 
   if (conversation.currentStep === 'COMPLETED') {
     return out.sendText(lead, contentFor(lead).COMPLETED_MESSAGE);
-  }
-
-  const multiSelectConfig = LIST_CONFIGS[conversation.currentStep];
-  if (lead.language === 'hi' && multiSelectConfig && (message.replyId === 'select_more' || message.replyId === 'select_done')) {
-    if (message.replyId === 'select_more') return sendListStep(lead, conversation.currentStep);
-    if (!lead[multiSelectConfig.field]?.length) return sendListStep(lead, conversation.currentStep);
-    return enterStep(lead, conversation, multiSelectConfig.next);
   }
 
   const handler = STEP_HANDLERS[conversation.currentStep];

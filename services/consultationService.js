@@ -114,11 +114,12 @@ function rescheduleText(consultation, lead) {
   return `🔄 Your free consultation has been rescheduled. Here are your updated meeting details:\n\n${scheduleLines(consultation)}\n\nWe look forward to speaking with you!`;
 }
 
-function cancellationText(lead) {
-  if (lead.language === 'hi') {
-    return 'Astex AI के साथ आपकी निःशुल्क परामर्श बैठक रद्द कर दी गई है। नई मीटिंग बुक करने के लिए "restart" लिखकर बातचीत फिर से शुरू करें या हमारी टीम से संपर्क करें।';
-  }
-  return 'Your free consultation with Astex AI has been cancelled. If you would like to book a new time, reply "restart" to begin again or contact our team.';
+function completionText() {
+  return `🎉 Your free consultation meeting has been successfully completed!\n\nThank you for connecting with Astex AI and discussing your business requirements with us.\n\nWe hope this consultation helps you take your business forward and achieve better results.\n\nThank you for choosing Astex AI! 🚀\n\n\n🎉 आपकी निःशुल्क परामर्श मीटिंग सफलतापूर्वक पूरी हो गई है!\n\nAstex AI के साथ जुड़ने और अपने व्यवसाय से जुड़ी आवश्यकताओं पर चर्चा करने के लिए धन्यवाद।\n\nहमें उम्मीद है कि यह परामर्श आपके व्यवसाय को आगे बढ़ाने और बेहतर परिणाम प्राप्त करने में मददगार साबित होगा।\n\nAstex AI पर भरोसा करने के लिए धन्यवाद! 🚀`;
+}
+
+function cancellationText() {
+  return `❌ Your free consultation meeting has been cancelled.\n\nIf you would like to reschedule your meeting, please contact our team using the number below.\n\n📞 Contact Number: +91 9098343508\n\nWe look forward to connecting with you soon!\n\nThank you for choosing Astex AI! 🚀\n\n\n❌ आपकी निःशुल्क परामर्श मीटिंग रद्द कर दी गई है।\n\nयदि आप अपनी मीटिंग दोबारा शेड्यूल करना चाहते हैं, तो कृपया नीचे दिए गए नंबर पर हमारी टीम से संपर्क करें।\n\n📞 संपर्क नंबर: +91 9098343508\n\nहम आपसे जल्द ही जुड़ने की उम्मीद करते हैं!\n\nAstex AI चुनने के लिए धन्यवाद! 🚀`;
 }
 
 // Returns an error message string if the lead could not be notified, otherwise null.
@@ -126,11 +127,14 @@ export async function notifyConsultationChange(lead, previous, next) {
   const dateChanged = previous.confirmedDate?.getTime() !== next.confirmedDate?.getTime();
   const timeChanged = previous.confirmedTime !== next.confirmedTime;
   const becameScheduled = next.status === 'Scheduled' && previous.status !== 'Scheduled';
+  const becameCompleted = next.status === 'Completed' && previous.status !== 'Completed';
   const isActiveSchedule = next.status === 'Scheduled' || next.status === 'Rescheduled';
 
   let text = null;
   if (next.status === 'Cancelled' && previous.status !== 'Cancelled') {
-    text = cancellationText(lead);
+    text = cancellationText();
+  } else if (becameCompleted) {
+    text = completionText();
   } else if (becameScheduled) {
     text = confirmationText(next, lead);
   } else if (isActiveSchedule && (dateChanged || timeChanged)) {
