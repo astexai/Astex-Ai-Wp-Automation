@@ -121,8 +121,11 @@ function completionText(language) {
   return '🎉 Your free consultation meeting has been successfully completed!\n\nThank you for connecting with Astex AI and discussing your business requirements with us.\n\nWe hope this consultation helps you take your business forward and achieve better results.\n\nThank you for choosing Astex AI! 🚀';
 }
 
-function cancellationText() {
-  return `❌ Your free consultation meeting has been cancelled.\n\nIf you would like to reschedule your meeting, please contact our team using the number below.\n\n📞 Contact Number: +91 9098343508\n\nWe look forward to connecting with you soon!\n\nThank you for choosing Astex AI! 🚀\n\n\n❌ आपकी निःशुल्क परामर्श मीटिंग रद्द कर दी गई है।\n\nयदि आप अपनी मीटिंग दोबारा शेड्यूल करना चाहते हैं, तो कृपया नीचे दिए गए नंबर पर हमारी टीम से संपर्क करें।\n\n📞 संपर्क नंबर: +91 9098343508\n\nहम आपसे जल्द ही जुड़ने की उम्मीद करते हैं!\n\nAstex AI चुनने के लिए धन्यवाद! 🚀`;
+function cancellationText(language) {
+  if (language === 'hi') {
+    return '❌ आपकी निःशुल्क परामर्श मीटिंग रद्द कर दी गई है।\n\nयदि आप अपनी मीटिंग दोबारा शेड्यूल करना चाहते हैं, तो कृपया नीचे दिए गए नंबर पर हमारी टीम से संपर्क करें।\n\n📞 संपर्क नंबर: +91 9098343508\n\nहम आपसे जल्द ही जुड़ने की उम्मीद करते हैं!\n\nAstex AI चुनने के लिए धन्यवाद! 🚀';
+  }
+  return '❌ Your free consultation meeting has been cancelled.\n\nIf you would like to reschedule your meeting, please contact our team using the number below.\n\n📞 Contact Number: +91 9098343508\n\nWe look forward to connecting with you soon!\n\nThank you for choosing Astex AI! 🚀';
 }
 
 // Returns an error message string if the lead could not be notified, otherwise null.
@@ -135,7 +138,7 @@ export async function notifyConsultationChange(lead, previous, next) {
 
   let text = null;
   if (next.status === 'Cancelled' && previous.status !== 'Cancelled') {
-    text = cancellationText();
+    text = cancellationText(lead.language);
   } else if (becameCompleted) {
     text = completionText(lead.language);
   } else if (becameScheduled) {
