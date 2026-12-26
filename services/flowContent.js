@@ -62,7 +62,7 @@ export const DAILY_BODY = 'Approximately how many new leads or enquiries do you 
 export const CHALLENGE_BODY = "What is the biggest challenge you're currently facing in your Real Estate business?";
 
 export const PRICING_BODY =
-  'Thank you for sharing your business requirements! 🙌\n\nAt Astex AI, our solutions are customized according to your business needs.\n\nOur services start from ₹40,000, with final pricing depending on your requirements and project scope.\n\nWe also work with a limited number of qualified businesses to ensure dedicated attention and quality delivery.\n\nWould you be comfortable investing in a solution starting from ₹40,000?';
+  'Thank you for sharing your business requirements! 🙌\n\nAt Astex AI, our solutions are customized according to your business needs.\n\nOur services start from ₹30,000, with final pricing depending on your requirements and project scope.\n\nWe also work with a limited number of qualified businesses to ensure dedicated attention and quality delivery.\n\nWould you be comfortable investing in a solution starting from ₹30,000?';
 
 export const PRICING_NO_BODY =
   "No worries! We completely understand. 😊\n\nThank you for considering Astex AI. We'd be happy to connect with you whenever you're ready to explore our solutions.\n\nHave a great day!";
@@ -177,7 +177,7 @@ const HINDI_CONTENT = {
     'संभावित लीड्स छूटना',
     'डील फाइनल की दिक्कत',
   ],
-  PRICING_BODY: 'आपके व्यवसाय की आवश्यकताएँ हमारे साथ साझा करने के लिए धन्यवाद! 🙌\n\nAstex AI में हम आपके व्यवसाय की ज़रूरतों के अनुसार कस्टमाइज़्ड समाधान प्रदान करते हैं।\n\nहमारी सेवाओं की शुरुआत ₹40,000 से होती है। अंतिम कीमत आपकी आवश्यकताओं और प्रोजेक्ट के दायरे के आधार पर तय की जाती है।\n\nहम सीमित संख्या में योग्य व्यवसायों के साथ काम करते हैं, ताकि प्रत्येक व्यवसाय को पूरा ध्यान और बेहतर गुणवत्ता वाली सेवाएँ प्रदान की जा सकें।\n\nक्या आप ₹40,000 से शुरू होने वाले समाधान में निवेश करने के लिए सहज हैं?',
+  PRICING_BODY: 'आपके व्यवसाय की आवश्यकताएँ हमारे साथ साझा करने के लिए धन्यवाद! 🙌\n\nAstex AI में हम आपके व्यवसाय की ज़रूरतों के अनुसार कस्टमाइज़्ड समाधान प्रदान करते हैं।\n\nहमारी सेवाओं की शुरुआत ₹30,000 से होती है। अंतिम कीमत आपकी आवश्यकताओं और प्रोजेक्ट के दायरे के आधार पर तय की जाती है।\n\nहम सीमित संख्या में योग्य व्यवसायों के साथ काम करते हैं, ताकि प्रत्येक व्यवसाय को पूरा ध्यान और बेहतर गुणवत्ता वाली सेवाएँ प्रदान की जा सकें।\n\nक्या आप ₹30,000 से शुरू होने वाले समाधान में निवेश करने के लिए सहज हैं?',
   PRICING_NO_BODY: 'बिल्कुल! कोई बात नहीं। 😊\n\nAstex AI में रुचि दिखाने के लिए आपका धन्यवाद।\n\nभविष्य में यदि आपको किसी भी प्रकार की सहायता की आवश्यकता हो, तो बेझिझक हमसे संपर्क करें। हमें आपकी मदद करके खुशी होगी!\n\nआपका दिन शुभ हो! 🚀',
   DEMO_OFFER_BODY: 'बहुत बढ़िया! 😊\n\nक्या आप हमारे WhatsApp ऑटोमेशन सिस्टम का छोटा-सा डेमो देखना चाहेंगे?\n\nदेखें कि यह पूछताछ को कैसे संभालता है, लीड्स को योग्य बनाता है, फॉलो-अप मैनेज करता है और प्रॉपर्टी साइट विज़िट शेड्यूल करने में मदद करता है।',
   DEMO_WATCH_INTRO: 'यह रहा हमारे WhatsApp ऑटोमेशन सिस्टम का एक छोटा डेमो! 🚀\n\nदेखें कि हम रियल एस्टेट व्यवसायों को ग्राहकों से बातचीत ऑटोमेट करने और पूछताछ बेहतर तरीके से मैनेज करने में कैसे मदद करते हैं।',
